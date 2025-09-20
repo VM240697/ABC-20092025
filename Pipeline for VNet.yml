@@ -1,0 +1,32 @@
+resources:
+  repositories:
+  - repository: self
+    type: git
+    ref: refs/heads/Evaluation4
+jobs:
+- job: Job_1
+  displayName: Agent job 1
+  pool:
+    name: Vijay_Pool
+  steps:
+  - checkout: self
+    fetchDepth: 1
+  - task: ms-devlabs.custom-terraform-tasks.custom-terraform-release-task.TerraformTask@5
+    displayName: 'Terraform : init'
+    inputs:
+      backendServiceArm: fcfcc5b9-112e-4d0d-9e64-960caf94a5f0
+      backendAzureRmStorageAccountName: vmstorage2406
+      backendAzureRmContainerName: container1
+      backendAzureRmKey: storage.tfstate
+  - task: ms-devlabs.custom-terraform-tasks.custom-terraform-release-task.TerraformTask@5
+    displayName: 'Terraform : plan'
+    inputs:
+      command: plan
+      environmentServiceNameAzureRM: fcfcc5b9-112e-4d0d-9e64-960caf94a5f0
+  - task: ms-devlabs.custom-terraform-tasks.custom-terraform-release-task.TerraformTask@5
+    displayName: 'Terraform : apply'
+    inputs:
+      command: apply
+      environmentServiceNameAzureRM: fcfcc5b9-112e-4d0d-9e64-960caf94a5f0
+      backendServiceArm: fcfcc5b9-112e-4d0d-9e64-960caf94a5f0
+...
