@@ -1,0 +1,20 @@
+trigger:
+- main
+
+pool:
+  name: Vijay_Pool
+
+
+stages:
+- stage: ValidateNetworkConnections
+  displayName: "Validate Network Connections"
+  jobs:
+  - job: CheckConnections
+    displayName: "Check Connectivity to IPs"
+    steps:
+    - script: |
+        echo "Validating connectivity to $ip1"
+        ping -c 4 $ip1 || echo "Failed to connect to $ip2"
+        echo "Validating connectivity to $ip2"
+        ping -c 4 $ip2 || echo "Failed to connect to $ip2"
+      displayName: "Ping IP Addresses"
